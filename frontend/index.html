@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Enzcore Dark</title>
+  <link rel="icon" href="/logo/favicon.ico">
+  <style>
+    body { font-family: sans-serif; background: #0F172A; color: white; text-align: center; padding: 40px; }
+    h1 { color: #F59E0B; }
+    .leak { background: #1E293B; margin: 15px auto; padding: 15px; max-width: 500px; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <h1>ENZCORE DARK</h1>
+  <p>Real-time leak monitoring</p>
+  <div id="leaks">Loading...</div>
+
+  <script>
+    fetch('http://backend:8000/leaks')
+      .then(r => r.json())
+      .then(data => {
+        document.getElementById('leaks').innerHTML = data.map(l => 
+          `<div class="leak"><b>${l.score}</b> | ${l.match} <br><small>${l.source}</small></div>`
+        ).join('');
+      });
+  </script>
+</body>
+</html>
